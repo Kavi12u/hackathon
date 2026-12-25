@@ -52,14 +52,45 @@ router.post('/register', async (req, res, next) => {
   }
 });
 
+const ROLE_LABELS = {
+  volunteer: { en: 'Volunteer', my: 'စေတနာ့ဝန်ထမ်း' },
+  organization: { en: 'Organizer', my: 'ဦးစီးကျင်းပသူ' },
+};
+
 router.post('/login', async (req, res, next) => {
   try {
-    const { email, password } = req.body;
+    const { email, password, role } = req.body;
     const user = await User.findOne({ email });
     if (!user || !(await bcrypt.compare(password || '', user.passwordHash))) {
       return res.status(401).json({ error: { code: 'BAD_CREDENTIALS', message: 'Invalid email or password' } });
     }
     if (user.suspended) return res.status(403).json({ error: { code: 'SUSPENDED', message: 'Account suspended' } });
+
+    // Admin always logs in as admin, regardless of UI role selector
+    if (user.role === 'admin') {
+      return res.json({ user: user.toJSON(), token: sign(user) });
+    }
+
+    const selected = role === 'organization' ? 'organization' : 'volunteer';
+    const isOrganizerRole = user.role === 'organization' || user.role === 'admin';
+
+    if (selected === 'volunteer' && isOrganizerRole) {
+      return res.status(403).json({
+        error: {
+          code: 'ROLE_MISMATCH',
+          message: `This account is registered as an Organizer. Please select Organizer to log in.`,
+        },
+      });
+    }
+    if (selected === 'organization' && user.role === 'volunteer') {
+      return res.status(403).json({
+        error: {
+          code: 'ROLE_MISMATCH',
+          message: `This account is registered as a Volunteer. Please select Volunteer to log in.`,
+        },
+      });
+    }
+
     res.json({ user: user.toJSON(), token: sign(user) });
   } catch (err) {
     next(err);

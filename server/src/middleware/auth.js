@@ -51,7 +51,7 @@ function requireApprovedOrg(req, res, next) {
   if (req.user.role !== 'organization') {
     return res.status(403).json({ error: { code: 'FORBIDDEN', message: 'Organization account required' } });
   }
-  if (req.user.orgInfo.approvalStatus !== 'approved') {
+  if (req.user.orgInfo.status !== 'approved') {
     return res.status(403).json({ error: { code: 'ORG_NOT_APPROVED', message: 'Organization not approved yet' } });
   }
   next();

@@ -117,7 +117,7 @@ export default function LocationSearch({ onSelect, placeholder = "Search Locatio
     <div className="relative">
       <div className="flex gap-2">
         <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400 pointer-events-none" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-stone-500 pointer-events-none" />
           <input
             ref={inputRef}
             type="text"
@@ -126,15 +126,15 @@ export default function LocationSearch({ onSelect, placeholder = "Search Locatio
             onKeyDown={handleKeyDown}
             onFocus={() => results.length > 0 && setShowDropdown(true)}
             placeholder={placeholder}
-            className="w-full pl-9 pr-8 py-2 text-xs border border-emerald-200 bg-white shadow-sm rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 font-medium text-slate-900 placeholder:text-slate-400"
+            className="w-full pl-9 pr-8 py-2 text-xs border border-emerald-500/40 bg-white/10 shadow-sm rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 font-medium text-cream placeholder:text-cream-muted/70"
             autoComplete="off"
           />
           {query && (
-            <button
-              type="button"
-              onClick={clearInput}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors"
-            >
+              <button
+                type="button"
+                onClick={clearInput}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-cream-muted hover:text-cream transition-colors"
+              >
               <X className="w-3.5 h-3.5" />
             </button>
           )}
@@ -143,7 +143,7 @@ export default function LocationSearch({ onSelect, placeholder = "Search Locatio
           type="button"
           onClick={handleSearchClick}
           disabled={loading || !query.trim()}
-          className="px-3.5 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white shadow-md shadow-emerald-600/25 transition-all disabled:opacity-50 flex items-center gap-1.5 border border-emerald-400/30"
+          className="px-3.5 py-2 rounded-xl text-xs font-black btn-forest shadow-md shadow-emerald-600/25 transition-all disabled:opacity-50 flex items-center gap-1.5 border border-forest/40"
         >
           {loading ? (
             <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -155,13 +155,13 @@ export default function LocationSearch({ onSelect, placeholder = "Search Locatio
       </div>
 
       {error && (
-        <p className="text-[10px] text-rose-600 font-semibold mt-1 px-1">{error}</p>
+        <p className="text-[10px] text-rose-400 font-semibold mt-1 px-1">{error}</p>
       )}
 
       {showDropdown && results.length > 0 && (
         <div
           ref={dropdownRef}
-          className="absolute top-full left-0 right-0 mt-1.5 bg-white/95 backdrop-blur-md border border-white/80 rounded-xl shadow-lg z-50 overflow-hidden"
+          className="absolute top-full left-0 right-0 mt-1.5 bg-stone-950/80 backdrop-blur-md border border-white/20 border-t border-white/25 rounded-xl shadow-lg z-50 overflow-hidden"
         >
           {results.map((result, idx) => {
             const label = result.display_name || result.street || result.city || "Unknown location";
@@ -175,14 +175,14 @@ export default function LocationSearch({ onSelect, placeholder = "Search Locatio
                 onClick={() => handleSelect(result)}
                 className={`w-full px-3.5 py-2.5 text-left flex items-start gap-2.5 transition-colors ${
                   idx === selectedIndex
-                    ? "bg-emerald-50 border-l-2 border-emerald-500"
-                    : "hover:bg-slate-50 border-l-2 border-transparent"
+                    ? "bg-emerald-900/30 border-l-2 border-emerald-500"
+                    : "hover:bg-white/10 border-l-2 border-transparent"
                 }`}
               >
-                <MapPin className="w-3.5 h-3.5 text-emerald-600 mt-0.5 shrink-0" />
+                <MapPin className="w-3.5 h-3.5 text-emerald-400 mt-0.5 shrink-0" />
                 <div className="min-w-0">
-                  <div className="text-xs font-semibold text-slate-900 truncate">{main}</div>
-                  {sub && <div className="text-[10px] text-slate-500 truncate">{sub}</div>}
+                  <div className="text-xs font-semibold text-cream truncate">{main}</div>
+                  {sub && <div className="text-[10px] text-cream-muted truncate">{sub}</div>}
                 </div>
               </button>
             );
@@ -191,7 +191,7 @@ export default function LocationSearch({ onSelect, placeholder = "Search Locatio
       )}
 
       {showDropdown && results.length === 0 && !loading && query.trim() && (
-        <div className="absolute top-full left-0 right-0 mt-1.5 bg-white/95 backdrop-blur-md border border-white/80 rounded-xl shadow-lg z-50 px-3.5 py-3 text-xs text-slate-500 text-center">
+        <div className="absolute top-full left-0 right-0 mt-1.5 bg-stone-950/80 backdrop-blur-md border border-white/20 border-t border-white/25 rounded-xl shadow-lg z-50 px-3.5 py-3 text-xs text-cream-muted text-center">
           No results found. Try a different search term.
         </div>
       )}

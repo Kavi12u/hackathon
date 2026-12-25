@@ -43,8 +43,8 @@ export const AuthProvider = ({ children }) => {
     return () => window.removeEventListener('auth-changed', handleAuthChange)
   }, [])
 
-  const login = async (email, password) => {
-    const res = await api.post('/auth/login', { email, password })
+  const login = async (email, password, role = 'volunteer') => {
+    const res = await api.post('/auth/login', { email, password, role })
     localStorage.setItem('token', res.data.token)
     localStorage.setItem('user', JSON.stringify(res.data.user))
     setToken(res.data.token)
@@ -80,7 +80,7 @@ export const AuthProvider = ({ children }) => {
 
   const isVolunteer = user?.role === 'volunteer'
   const isOrg = user?.role === 'organization'
-  const isOrgApproved = isOrg && user?.orgInfo?.approvalStatus === 'approved'
+  const isOrgApproved = isOrg && user?.orgInfo?.status === 'approved'
   const isAdmin = user?.role === 'admin'
 
   return (

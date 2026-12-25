@@ -20,6 +20,10 @@
     "pollsEvery": "Polls every 30s",
     "backToDashboard": "Back to Dashboard"
   },
+  "error": {
+    "roleMismatchVolunteer": "This account is registered as a Volunteer. Please select Volunteer to log in.",
+    "roleMismatchOrganizer": "This account is registered as an Organizer. Please select Organizer to log in."
+  },
   "pages": {
     "home": {
       "title1": "Discover & Join ",
@@ -36,7 +40,33 @@
       "newsfeedDesc": "View community activity updates and progress photos.",
       "createEventTitle": "Create Event",
       "createEventDesc": "Publish a new eco-action and rally volunteers.",
-      "goTo": "Go →"
+      "goTo": "Go →",
+      "volunteerStats": "👥 Join 12,400+ volunteers across Myanmar • 342 eco-events completed",
+      "slider": {
+        "activeStatus": "ACTIVE EVENT",
+        "slides": {
+          "slide1": {
+            "title": "Mandalay Greenery & Reforestation Drive",
+            "location": "Pyin Oo Lwin",
+            "info": "150 volunteers joined • 1,200 saplings planted • This Saturday"
+          },
+          "slide2": {
+            "title": "Inle Lake Coastal Cleanup",
+            "location": "Nyaung Shwe",
+            "info": "90 volunteers joined • 450 kg waste removed • This Sunday"
+          },
+          "slide3": {
+            "title": "Yangon Urban Garden Workshop",
+            "location": "Yangon",
+            "info": "60 volunteers joined • 200 garden beds built • Next weekend"
+          },
+          "slide4": {
+            "title": "Mawlamyine Mangrove Planting",
+            "location": "Mawlamyine",
+            "info": "110 volunteers joined • 800 mangrove saplings planted • Next month"
+          }
+        }
+      }
     },
     "map": {
       "title": "Eco-Action Map",
@@ -91,6 +121,11 @@
       "loginToComment": "Log in to comment",
       "comments": "Comments"
     },
+    "post": {
+      "edit": "Edit",
+      "delete": "Delete",
+      "edited": "Edited"
+    },
     "createEvent": {
       "title": "Create New Eco-Action Event",
       "subtitle": "Publish a verified environmental project, pin the coordinate on the community map, and welcome local volunteers.",
@@ -104,30 +139,40 @@
       "backToHomeMap": "Back to Home Map",
       "approvedOrg": "Approved Organization",
       "backToDashboard": "Back to Dashboard",
-      "eventTitle": "Event Title *",
-      "eventTitlePlaceholder": "e.g. Presidio Native Tree & Biodiversity Restoration",
-      "description": "Description & Volunteer Instructions *",
-      "descriptionPlaceholder": "Detail the eco-action goals, required equipment, clothing advice, meeting spot instructions, and what tools will be provided...",
-      "dateTime": "Date & Time *",
+      "eventTitle": "Event Title",
+      "eventTitlePlaceholder": "Enter event title",
+      "description": "Description",
+      "descriptionPlaceholder": "Describe the event",
+      "dateTime": "Date & Time",
       "volunteerQuota": "Volunteer Quota",
-      "streetAddress": "Street Address / Meeting Landmark",
-      "streetAddressPlaceholder": "e.g. Ocean Beach Visitor Center or Trailhead Gate",
+      "streetAddress": "Street Address",
+      "streetAddressPlaceholder": "Enter street address",
       "searchLocation": "Search Location",
-      "searchLocationPlaceholder": "Search Location / Address",
-      "pinLocation": "Pin Location on Map *",
+      "searchLocationPlaceholder": "Search city or area",
+      "pinLocation": "Pin Location",
       "pinned": "Pinned",
-      "clickToPin": "Click the map below to set coordinates",
-      "tipSearch": "Tip: Search above or click the map to pin. Drag the pin to adjust.",
-      "coverPhoto": "Cover Photo (Choose Preset or Upload Custom)",
+      "clickToPin": "Click map to pin",
+      "tipSearch": "Search and select a point on the map.",
+      "coverPhoto": "Photos",
       "cancel": "Cancel",
       "publishing": "Publishing Event...",
-      "publish": "Publish Event to Map",
+      "publish": "Publish Event",
       "pinnedLocation": "Pinned Location",
       "publishedSuccess": "Event published successfully to Eco Link!",
       "publishFailed": "Failed to publish event. Please try again.",
       "fillRequired": "Please fill in the title, description, and event date/time.",
       "clickMapPin": "Please click on the interactive map below to pin the exact event location.",
-      "futureDate": "Event date must be in the future."
+      "futureDate": "Event date must be in the future.",
+      "uploadPhotos": "Cover Photos (Max 4)",
+      "maxFiles": "Max 4 photos",
+      "remainingFiles": "remaining",
+      "removeImage": "Remove",
+      "photoTips": "Photo Tips",
+      "tipAngle": "Shoot from eye level to capture the full scene",
+      "tipLighting": "Use natural daylight for best color",
+      "tipCapture": "Show the meeting point and any tools or materials",
+      "categoryType": "Category / Type",
+      "notesRequirements": "Notes & Requirements"
     },
     "eventDetail": {
       "organizedBy": "Organized by",
@@ -182,20 +227,50 @@
       "viewOnMap": "View on Map",
       "photoGallery": "Location Photo Gallery",
       "galleryDescription": "Photos of the planting area, cleanup site, or project location.",
+      "eventTitle": "Event Title",
+      "eventPhotos": "Event Photos",
       "drawRoute": "Draw Route",
       "yourLocation": "Your Location",
       "routeDistance": "Distance",
       "routeTime": "Est. Time",
       "noLocationWarning": "Enable location to draw route",
+      "pasteMaps": "Paste Maps Link",
       "requestSent": "Request Sent",
+      "cancelRequest": "Cancel Request",
+      "cancelRequestTimer": "Cancel Request ({mm}:{ss})",
+      "cooldownCountdown": "Cancel available in {mm}:{ss}",
+      "cancelRequestSuccess": "Join request cancelled.",
       "manageApplicants": "Manage Applicants",
       "approve": "Approve",
       "reject": "Reject",
       "pending": "Pending",
-      "noApplicants": "No pending applicants"
+      "noApplicants": "No pending applicants",
+      "categoryType": "Category",
+      "description": "Description",
+      "orgCannotJoin": "Organizers cannot join events as volunteers."
+    },
+    "confirmModal": {
+      "joinTitle": "Join this event?",
+      "joinMessage": "You will be registered as a volunteer and the organizer will be notified.",
+      "leaveTitle": "Leave this event?",
+      "leaveMessage": "Your participation will be cancelled.",
+      "deleteEventTitle": "Delete this event?",
+      "deleteEventMessage": "This action cannot be undone. The event will be permanently removed.",
+      "deletePostTitle": "Delete this post?",
+      "deletePostMessage": "This post will be permanently removed.",
+      "cancel": "Cancel",
+      "confirm": "Confirm"
     },
     "profile": {
-      "activeSteward": "Active Eco Steward"
+      "activeSteward": "Active Eco Steward",
+      "editName": "Edit Name",
+      "nameCooldown": "You can change your name again in {days} day(s)",
+      "eventsHosted": "Events Hosted",
+      "cancelRequest": "Cancel Application",
+      "cancelRequestTimer": "Cancel in {mm}:{ss}",
+      "cancelConfirmTitle": "Cancel organization application?",
+      "cancelConfirmMessage": "This will cancel your pending application. You can re-apply anytime.",
+      "cancelRequestSuccess": "Application cancelled."
     },
     "orgDashboard": {
       "title": "Organization Dashboard",
@@ -238,11 +313,74 @@
     },
     "adminPanel": {
       "title": "Platform Admin Panel",
-      "subtitle": "Oversee organization vetting, community safety, and platform integrity."
+      "subtitle": "Oversee organization vetting, community safety, and platform integrity.",
+      "pendingOrgApprovals": "Pending Org Approvals",
+      "reviewDetails": "Review Details",
+      "orgInfo": "Organization Info",
+      "representativeKyc": "Representative KYC",
+      "applicationMeta": "Application Meta",
+      "documents": "Documents",
+      "clickToZoom": "Click to zoom",
+      "notProvided": "not provided",
+      "docLoadError": "Failed to load document",
+      "docErrorHint": "Status {{status}} · {{path}}",
+      "rejectionReason": "Rejection Reason",
+      "submittedOn": "Submitted On",
+      "applicationUnderReview": "Application Under Review",
+      "applicationRejected": "Application Rejected",
+      "approveApplication": "Approve Application",
+      "rejectApplication": "Reject Application",
+      "cancel": "Cancel",
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "township": "Township",
+      "operatingLevel": "Operating Level",
+      "representative": "Representative",
+      "email": "Email",
+      "name": "Name",
+      "type": "Type",
+      "officialEmail": "Official Email",
+      "websiteSocial": "Website / Social",
+      "representativeName": "Representative Name",
+      "phone": "Phone",
+      "nrcNumber": "NRC Number",
+      "residentialAddress": "Residential Address",
+      "awaitingReview": "awaiting review",
+      "heroSlider": {
+        "title": "Hero Slider Manager",
+        "subtitle": "Select, upload, edit, and reorder the 4 showcase slides shown on the Home Hero section.",
+        "tab": "Hero Slider",
+        "slot": "Slide {{n}}",
+        "modeCustom": "Custom",
+        "modeSelectEvent": "Event",
+        "selectEvent": "Choose an event",
+        "badge": "Badge",
+        "titleEn": "Title (EN)",
+        "titleMy": "Title (MY)",
+        "location": "Location / Meta",
+        "targetUrl": "Link",
+        "image": "Upload",
+        "isActive": "Active",
+        "moveUp": "Up",
+        "moveDown": "Down",
+        "saveChanges": "Save Slides",
+        "resetDefaults": "Reset",
+        "uploading": "Uploading…",
+        "confirmReset": "Reset all slides?",
+        "confirmResetMessage": "This will reset all 4 slides to default showcase content and cannot be undone.",
+        "emptyEvents": "No events available.",
+        "saving": "Saving…",
+        "success": "Slides saved."
+      }
     },
     "login": {
       "title": "Welcome Back",
-      "subtitle": "Sign in to your Eco Link account to continue making an impact."
+      "subtitle": "Sign in to your Eco Link account to continue making an impact.",
+      "roleSelect": "Login As",
+      "roleVolunteer": "Volunteer",
+      "roleOrganizer": "Organizer",
+      "invalidCredentials": "Invalid email or password"
     },
     "register": {
       "title": "Create an Account",
@@ -250,7 +388,34 @@
     },
     "applyOrg": {
       "title": "Apply for Organization Status",
-      "subtitle": "Unlock event creation and management features for your organization."
+      "subtitle": "Unlock event creation and management features for your organization.",
+      "section1": "Organization Info",
+      "section2": "Representative KYC",
+      "section3": "Official Endorsement",
+      "fieldOrganizationName": "Organization Name",
+      "fieldOrganizationType": "Organization Type",
+      "fieldOperatingLevel": "Operating Level",
+      "fieldTownship": "Township",
+      "fieldOfficialEmail": "Official Email",
+      "fieldWebsite": "Website / Facebook (optional)",
+      "fieldRepresentativeName": "Full Name",
+      "fieldPhoneNumber": "Phone Number",
+      "fieldResidentialAddress": "Residential Address",
+      "fieldNrcNumber": "NRC Number",
+      "fieldNrcFront": "NRC Front Photo",
+      "fieldNrcBack": "NRC Back Photo",
+      "fieldRecommendationLetter": "Recommendation Letter",
+      "nrcPlaceholder": "12/YaKaNa(N)123456",
+      "nrcHint": "Example: 12/YaKaNa(N)123456 or ၁၂/ရကန(နိုင်)၁၂၃၄၅၆",
+      "uploadNrcFront": "Upload NRC Front",
+      "uploadNrcBack": "Upload NRC Back",
+      "uploadRecommendationLetter": "Upload Recommendation Letter",
+      "letterHint": "Signed endorsement letter from local authority / ward admin / senior official. Photo or PDF accepted.",
+      "agreeTerms": "I confirm that all submitted information is accurate and authorize review of my KYC documents.",
+      "whatHappensNext": "What happens next?",
+      "whatHappensNextDesc": "KYC documents (NRC, address, endorsement letter) are visible only to platform admins and you. Once approved, you'll unlock event creation and management.",
+      "submitButton": "Submit Organization KYC Application",
+      "submitting": "Submitting KYC Application..."
     },
     "ecoAssistant": {
       "title": "Eco Assistant",
@@ -285,6 +450,8 @@
     "beachCleanup": "Beach Cleanup",
     "urbanGarden": "Urban Garden",
     "wildflowerMeadow": "Wildflower Meadow",
-    "empowering": "Empowering grassroots eco-actions & community stewardship"
+    "empowering": "Empowering grassroots eco-actions & community stewardship",
+    "avatarUpload": "Upload Avatar",
+    "editAvatar": "Edit Avatar"
   }
 }

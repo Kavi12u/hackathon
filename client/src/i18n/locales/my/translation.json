@@ -20,6 +20,10 @@
     "pollsEvery": "နေ့စဉ် ၃၀ စက္ကန့်တိုင်း",
     "backToDashboard": "ဒက်ရှ်ဘုတ်သို့"
   },
+  "error": {
+    "roleMismatchVolunteer": "This account is registered as a Volunteer. Please select Volunteer to log in.",
+    "roleMismatchOrganizer": "This account is registered as an Organizer. Please select Organizer to log in."
+  },
   "pages": {
     "home": {
       "title1": "သင့်အနီးရှိ ",
@@ -36,7 +40,33 @@
       "newsfeedDesc": "လူထုလှုပ်ရှားမှု သတင်းလွှာများနှင့် ဓာတ်ပုံများကို ကြည့်ရှုပါ",
       "createEventTitle": "ပွဲအသစ် ဖန်တီးမည်",
       "createEventDesc": "ဂေဟစာရင်းလှုပ်ရှားမှုအသစ်တစ်ခု တင်ပြီး စေတနာ့ဝန်ထမ်းများကို ဖိတ်ခေါ်ပါ",
-      "goTo": "သွားမည် →"
+      "goTo": "သွားမည် →",
+      "volunteerStats": "👥 Join 12,400+ volunteers across Myanmar • 342 eco-events completed",
+      "slider": {
+        "activeStatus": "ACTIVE EVENT",
+        "slides": {
+          "slide1": {
+            "title": "Mandalay Greenery & Reforestation Drive",
+            "location": "Pyin Oo Lwin",
+            "info": "150 volunteers joined • 1,200 saplings planted • This Saturday"
+          },
+          "slide2": {
+            "title": "Inle Lake Coastal Cleanup",
+            "location": "Nyaung Shwe",
+            "info": "90 volunteers joined • 450 kg waste removed • This Sunday"
+          },
+          "slide3": {
+            "title": "Yangon Urban Garden Workshop",
+            "location": "Yangon",
+            "info": "60 volunteers joined • 200 garden beds built • Next weekend"
+          },
+          "slide4": {
+            "title": "Mawlamyine Mangrove Planting",
+            "location": "Mawlamyine",
+            "info": "110 volunteers joined • 800 mangrove saplings planted • Next month"
+          }
+        }
+      }
     },
     "map": {
       "title": "ဂေဟစာရင်း လှုပ်ရှားမှု မြေပုံ",
@@ -104,30 +134,40 @@
       "backToHomeMap": "ပင်မမြေပုံသို့",
       "approvedOrg": "မှတ်ပုံတင်ပြီးအဖွဲ့အစည်း",
       "backToDashboard": "ဒက်ရှ်ဘုတ်သို့",
-      "eventTitle": "ပွဲခေါင်းစဉ် *",
-      "eventTitlePlaceholder": "ဥပမာ - Presidio Native Tree & Biodiversity Restoration",
-      "description": "ဖော်ပြချက်နှင့် စေတနာရှင်များညွှန်ကြားချက်များ *",
-      "descriptionPlaceholder": "ဂေဟစာရင်းပန်းတိုင်များ၊ လိုအပ်သောပစ္စည်းများ၊ အဝတ်အစားအကြံပြုချက်များ၊ တွေ့ဆုံရာနေရာညွှန်ကြားချက်များနှင့် ပေးမည့်ကိရိခန်းများကို အသေးစိတ်ရေးသားပါ...",
-      "dateTime": "ရက်စွဲနှင့် အချိန် *",
-      "volunteerQuota": "စေတနာရှင်ဦးဆောင်မှု",
-      "streetAddress": "လိပ်စာ / တွေ့ဆုံရာနေရာ",
-      "streetAddressPlaceholder": "ဥပမာ - Ocean Beach Visitor Center သို့မဟုတ် Trailhead Gate",
-      "searchLocation": "နေရာရှာဖွေမည်",
-      "searchLocationPlaceholder": "နေရာရှာဖွေမည်",
-      "pinLocation": "မြေပုံတွင် တည်နေရာ pin ချမည် *",
+      "eventTitle": "ပွဲအမဝ်",
+      "eventTitlePlaceholder": "ပွဲအမဝ် ရေးပါ",
+      "description": "ဖော်ပြချက်",
+      "descriptionPlaceholder": "ပွဲအကြောင်း ရေးပါ",
+      "dateTime": "ရက်စွဲနှင့် အချိန်",
+      "volunteerQuota": "လိုအပ်သူ",
+      "streetAddress": "လိပ်စာ",
+      "streetAddressPlaceholder": "လိပ်စာ ရေးပါ",
+      "searchLocation": "တည်နေရာ ရှာရန်",
+      "searchLocationPlaceholder": "မြို့ သို့မဟုတ် ရပ်ကွက် ရှာပါ",
+      "pinLocation": "မြေပုံ မှတ်ရန်",
       "pinned": "Pin ချပြီ",
-      "clickToPin": "မြေပုံတွင် ကလစ်ပါ",
-      "tipSearch": "Tip: အပေါ်တွင် ရှာဖွေပါ သို့မဟုတ် မြေပုံတွင် ကလစ်ပါ။ Pin ကိုဆွဲပါ။",
-      "coverPhoto": "ကာဗာဓါတ်ပုံ (Preset ရွေးချယ်ပါ သို့မဟုတ် Custom Upload)",
-      "cancel": "မလုပ်ဆောင်တော့",
-      "publishing": "ထုတ်ဝေနေသည်...",
-      "publish": "ပွဲထုတ်ပြန်မည်",
+      "clickToPin": "မြေပုံကို နှိပ်၍ မှတ်ပါ",
+      "tipSearch": "ရှာဖွေပြီး မြေပုံတွင် မှတ်ပါ။",
+      "coverPhoto": "ဓာတ်ပုံများ",
+      "cancel": "မလုပ်တော့ပါ",
+      "publishing": "ထုတ်ဝေနေသးသည်...",
+      "publish": "ပွဲတင်မည်",
       "pinnedLocation": "Pin ချထားသောနေရာ",
       "publishedSuccess": "ပွဲကို Eco Link သို့ အောင်မြင်စွာထုတ်ဝေပြီးပါပြီ!",
       "publishFailed": "ပွဲထုတ်ဝေမှုမအောင်မြင်ပါ။ ထပ်မံကြိုးစားပါ။",
       "fillRequired": "ခေါင်းစဉ်၊ ဖော်ပြချက်နှင့် ရက်စွဲ/အချိန်တို့ကို ဖြည့်စွက်ပါ။",
       "clickMapPin": "မြေပုံတွင် ကလစ်ပါ။",
-      "futureDate": "ရက်စွဲသည် အနာဂတ်ဖြစ်ရပါမည်။"
+      "futureDate": "ရက်စွဲသည် အနာဂတ်ဖြစ်ရပါမည်။",
+      "uploadPhotos": "ဓာတ်ပုံများ (အများဆုံး ၄ ပုံ)",
+      "maxFiles": "အများဆုံး ၄ ပုံ",
+      "remainingFiles": "ထပ်ထည့်နိုင်",
+      "removeImage": "ဖျက်",
+      "photoTips": "ဓာတ်ပုံ အကြံပြုချက်",
+      "tipAngle": "အောင်မြင်စွာပုံကလစ်ရန်",
+      "tipLighting": "သဘာဝလန်ပြုံးအလင်းအနေ",
+      "tipCapture": "တွေ့ဆုံနေရာနှင့် ကိရိခန်း",
+      "categoryType": "အမျိုးအစား / လုပ်ဆောင်ချက်",
+      "notesRequirements": "မှတ်စုနှင့်အလ/"
     },
     "eventDetail": {
       "organizedBy": "ဦးစီးကျင်းပသူ",
@@ -182,20 +222,38 @@
       "viewOnMap": "မြေပုံတွင် ကြည့်မည်",
       "photoGallery": "တည်နေရာ ဓာတ်ပုံမှတ်တမ်း",
       "galleryDescription": "အပင်စိုက်ရမည့် မြေနေရာ သို့မဟုတ် ရှင်းရမည့် အမှိုက်ပုံများ၏ ပုံရိပ်များ",
+      "eventTitle": "ပွဲအမဝ်",
+      "eventPhotos": "ပွဲဓာတ်ပုံများ",
       "drawRoute": "လမ်းကြောင်းဆွဲမည်",
       "yourLocation": "သင့် လက်ရှိနေရာ",
       "routeDistance": "အကွာအဝေး",
       "routeTime": "ခန့်မှန်းအချိန်",
       "noLocationWarning": "လမ်းကြောင်းဆွဲရန် တည်နေရာဖွင့်ပါ",
+      "pasteMaps": "လိပ်စာ လိန်း paste လုပ်ပါ",
       "requestSent": "ခွင့်ပြုချက် စောင့်ဆိုင်းဆဲ",
+      "cancelRequest": "ပယ်ဖျက်မည်",
+      "cancelRequestTimer": "ပယ်ဖျက်မည် ({mm}:{ss})",
+      "cooldownCountdown": "ပယ်ဖျက်ရန် {mm}:{ss} အကြာတွေ",
+      "cancelRequestSuccess": "ခွင့်ပြုချက် ပယ်ဖျက်ပြီးနာံ",
       "manageApplicants": "ပါဝင်ရန် လျှောက်ထားသူများ",
       "approve": "လက်ခံမည်",
       "reject": "ငြင်းပယ်မည်",
       "pending": "စောင့်ဆိုင်းဆဲ",
-      "noApplicants": "စောင့်ဆိုင်းဆဲ လျှောက်ထားသူမရှိပါ"
+      "noApplicants": "စောင့်ဆိုင်းဆဲ လျှောက်ထားသူမရှိပါ",
+      "categoryType": "အမျိုးအစား",
+      "description": "ဖော်ပြချက်",
+      "orgCannotJoin": "စ EU marker..."
     },
     "profile": {
-      "activeSteward": "Active Eco Steward"
+      "activeSteward": "Active Eco Steward",
+      "editName": "နာမည်ပြင်ရန်",
+      "nameCooldown": "{days} ရက်အတွင်း markers",
+      "eventsHosted": "ကျင်းပခဲ့သော ပွဲများ",
+      "cancelRequest": "ပယ်ဖျက်မည်",
+      "cancelRequestTimer": "ပယ်ဖျက်ရန် {mm}:{ss} အကြာတွေ",
+      "cancelConfirmTitle": "Cancel organization application?",
+      "cancelConfirmMessage": "This will cancel your pending application. You can re-apply anytime.",
+      "cancelRequestSuccess": "Application cancelled."
     },
     "orgDashboard": {
       "title": "အဖွဲ့အစည်း ဒက်ရှ်ဘုတ်",
@@ -238,11 +296,74 @@
     },
     "adminPanel": {
       "title": "ပလက်ဖောင်း အက်ဒမင်ပန်းနယ်",
-      "subtitle": "အဖွဲ့အစည်းများ၏ မှတ်ပုံတင်မှု၊ ရပ်ရွာလုံခြုံရေးနှင့် ပလက်ဖောင်းတိကျမှုတို့ကို ကြည့်ရှုပါ။"
+      "subtitle": "အဖွဲ့အစည်းများ၏ မှတ်ပုံတင်မှု၊ ရပ်ရွာလုံခြုံရေးနှင့် ပလက်ဖောင်းတိကျမှုတို့ကို ကြည့်ရှုပါ။",
+      "pendingOrgApprovals": "Pending Org Approvals",
+      "reviewDetails": "Review Details",
+      "orgInfo": "Organization Info",
+      "representativeKyc": "Representative KYC",
+      "applicationMeta": "Application Meta",
+      "documents": "Documents",
+      "clickToZoom": "Click to zoom",
+      "notProvided": "not provided",
+      "docLoadError": "စာရင်းပစ္စည်း load မရပါ",
+      "docErrorHint": "အ metrics: {{--status}} {{--path}}",
+      "rejectionReason": "Rejection Reason",
+      "submittedOn": "Submitted On",
+      "applicationUnderReview": "Application Under Review",
+      "applicationRejected": "Application Rejected",
+      "approveApplication": "Approve Application",
+      "rejectApplication": "Reject Application",
+      "cancel": "Cancel",
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "township": "Township",
+      "operatingLevel": "Operating Level",
+      "representative": "Representative",
+      "email": "Email",
+      "name": "Name",
+      "type": "Type",
+      "officialEmail": "Official Email",
+      "websiteSocial": "Website / Social",
+      "representativeName": "Representative Name",
+      "phone": "Phone",
+      "nrcNumber": "NRC Number",
+      "residentialAddress": "Residential Address",
+      "awaitingReview": "awaiting review",
+      "heroSlider": {
+        "title": "Hero Slider Manager",
+        "subtitle": "Select, upload, edit, and reorder the 4 showcase slides shown on the Home Hero section.",
+        "tab": "Hero Slider",
+        "slot": "Slide {{n}}",
+        "modeCustom": "Custom",
+        "modeSelectEvent": "Event",
+        "selectEvent": "Choose an event",
+        "badge": "Badge",
+        "titleEn": "Title (EN)",
+        "titleMy": "Title (MY)",
+        "location": "Location / Meta",
+        "targetUrl": "Link",
+        "image": "Upload",
+        "isActive": "Active",
+        "moveUp": "Up",
+        "moveDown": "Down",
+        "saveChanges": "Save Slides",
+        "resetDefaults": "Reset",
+        "uploading": "Uploading…",
+        "confirmReset": "Reset all slides?",
+        "confirmResetMessage": "This will reset all 4 slides to default showcase content and cannot be undone.",
+        "emptyEvents": "No events available.",
+        "saving": "Saving…",
+        "success": "Slides saved."
+      }
     },
     "login": {
       "title": "ပြန်လည်ကြိုဆိုပါသည်",
-      "subtitle": "Eco Link အကောင့်သို့ ဝင်ရောက်ပြီး ပြောင်းလဲမှုများကို ဆက်လက် မှတ်ပုံတင်ပါ။"
+      "subtitle": "Eco Link အကောင့်သို့ ဝင်ရောက်ပြီး ပြောင်းလဲမှု မှတ်ပုံတင်ပါ။",
+      "roleSelect": "အား ဝင်ရောက်ရန်",
+      "roleVolunteer": "စေတနာ့ဝန်ထမ်း",
+      "roleOrganizer": "ဦးစီးကျင်းပသူ",
+      "invalidCredentials": "အီးမေးလ် / passou မမှန်ကန်ပါ။"
     },
     "register": {
       "title": "အကောင့်ဖန်တီးမည်",
@@ -250,11 +371,43 @@
     },
     "applyOrg": {
       "title": "အဖွဲ့အစည်းအနေအထားအတွက် လျှောက်ထားမည်",
-      "subtitle": "သင့်အဖွဲ့အစည်းအတွက် ပွဲဖန်တီးမှုနှင့် စီမံခန့်ခွဲမှု လုပ်ဆောင်ချက်များကို ဖွင့်ပါ။"
+      "subtitle": "သင့်အဖွဲ့အစည်းအတွက် ပွဲဖန်တီးမှုနှင့် စီမံခန့်ခွဲမှု လုပ်ဆောင်ချက်များကို ဖန်တီးပါ။",
+      "section1": "အဖွဲ့အစ Database",
+      "section2": "Representative KYC",
+      "section3": " Official Endorsement",
+      "fieldOrganizationName": "အဖွဲ့အစည်းအမည်",
+      "fieldOrganizationType": "အဖွဲ့အစည်းအမျိုးအစား",
+      "fieldOperatingLevel": " Executive Level",
+      "fieldTownship": "မြို့နယ်",
+      "fieldOfficialEmail": "အီးမေးလ်",
+      "fieldWebsite": "Website / Facebook (optional)",
+      "fieldRepresentativeName": "Representative Name",
+      "fieldPhoneNumber": "Phone Number",
+      "fieldResidentialAddress": "Residential Address",
+      "fieldNrcNumber": "NRC Number",
+      "fieldNrcFront": "NRC Front Photo",
+      "fieldNrcBack": "NRC Back Photo",
+      "fieldRecommendationLetter": "Recommendation Letter",
+      "nrcPlaceholder": "12/YaKaNa(N)123456",
+      "nrcHint": "ဥပမာ- ၁၂/ရကန(နိုင်)၁၂၃၄၅၆ သို့မဟုတ် 12/YaKaNa(N)123456",
+      "uploadNrcFront": "Upload NRC Front",
+      "uploadNrcBack": "Upload NRC Back",
+      "uploadRecommendationLetter": "Upload Recommendation Letter",
+      "letterHint": "Signed endorsement letter from local authority / ward admin / senior official. Photo or PDF accepted.",
+      "agreeTerms": "I confirm that all submitted information is accurate and authorize review of my KYC documents.",
+      "whatHappensNext": "What happens next?",
+      "whatHappensNextDesc": "KYC documents (NRC, address, endorsement letter) are visible only to platform admins and you. Once approved, you'll unlock event creation and management.",
+      "submitButton": "Submit Organization KYC Application",
+      "submitting": "Submitting KYC Application..."
     },
     "ecoAssistant": {
       "title": "ဂေဟ အကူအညီ",
       "subtitle": "သဘာဝပတ်ဝန်းကျင်ဆိုင်ရာ မေးခွန်းများနှင့် အကူအညီများကို မေးမြန်းပါ"
+    },
+    "post": {
+      "edit": " Python markers",
+      "delete": " delete markers",
+      "edited": " edited markers"
     }
   },
   "common": {
@@ -285,6 +438,8 @@
     "beachCleanup": "ကမ်းရှင်း",
     "urbanGarden": "မြို့ပြဥယာဉ်",
     "wildflowerMeadow": "တောပန်းခြုံ",
-    "empowering": "ရပ်ရွာဂေဟစာရင်း လုပ်ဆောင်မှုများနှင့် မာန်ချောမှုကို အားကောင်းစေသည်"
+    "empowering": "ရပ်ရွာဂေဟစာရင်း လုပ်ဆောင်မှုများနှင့် မာန်ချောမှုကို အားကောင်းစေသည်",
+    "avatarUpload": " avatar markers",
+    "editAvatar": " edit avatar markers"
   }
 }

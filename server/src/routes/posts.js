@@ -148,4 +148,26 @@ router.delete('/:id', auth, async (req, res, next) => {
   }
 });
 
+router.patch('/:id', auth, async (req, res, next) => {
+  try {
+    const post = await Post.findById(req.params.id);
+    if (!post) return res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Post not found' } });
+    const owns = String(post.authorId) === String(req.user._id);
+    if (!owns && req.user.role !== 'admin') return res.status(403).json({ error: { code: 'FORBIDDEN', message: 'Not your post' } });
+
+    if (req.body.caption !== undefined) post.caption = req.body.caption.trim();
+    if (req.body.photosUrls !== undefined) post.photosUrls = req.body.photosUrls;
+
+    await post.save();
+    await post.populate([
+      { path: 'authorId', select: 'name avatarUrl role' },
+      { path: 'eventId', select: 'title' },
+      { path: 'comments.user', select: 'name avatarUrl' },
+    ]);
+    res.json({ post: decorate(post) });
+  } catch (err) {
+    next(err);
+  }
+});
+
 module.exports = router;

@@ -23,7 +23,7 @@ router.get('/stats', async (req, res, next) => {
 
 router.get('/orgs/pending', async (req, res, next) => {
   try {
-    const orgs = await User.find({ 'orgInfo.approvalStatus': 'pending' }).select('name email orgInfo createdAt');
+    const orgs = await User.find({ 'orgInfo.status': 'pending' }).select('name email orgInfo createdAt');
     res.json({ orgs, pendingOrgs: orgs });
   } catch (err) {
     next(err);
@@ -34,7 +34,13 @@ router.patch('/orgs/:id/approve', async (req, res, next) => {
   try {
     const org = await User.findByIdAndUpdate(
       req.params.id,
-      { role: 'organization', 'orgInfo.approvalStatus': 'approved', 'orgInfo.rejectionReason': undefined },
+      {
+        role: 'organization',
+        'orgInfo.status': 'approved',
+        'orgInfo.reviewedBy': req.user._id,
+        'orgInfo.reviewedAt': new Date(),
+        'orgInfo.rejectionReason': undefined,
+      },
       { new: true }
     ).select('-passwordHash');
     if (!org) return res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Org not found' } });
@@ -48,7 +54,13 @@ router.patch('/orgs/:id/reject', async (req, res, next) => {
   try {
     const org = await User.findByIdAndUpdate(
       req.params.id,
-      { role: 'volunteer', 'orgInfo.approvalStatus': 'rejected', 'orgInfo.rejectionReason': req.body.reason || 'Rejected by admin' },
+      {
+        role: 'volunteer',
+        'orgInfo.status': 'rejected',
+        'orgInfo.reviewedBy': req.user._id,
+        'orgInfo.reviewedAt': new Date(),
+        'orgInfo.rejectionReason': req.body.reason || 'Rejected by admin',
+      },
       { new: true }
     ).select('-passwordHash');
     res.json({ org });

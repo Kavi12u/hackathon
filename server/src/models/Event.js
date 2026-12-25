@@ -26,7 +26,8 @@ const eventSchema = new mongoose.Schema(
       {
         user: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
         joinedAt: { type: Date, default: Date.now },
-        status: { type: String, enum: ['joined', 'pending', 'in_progress', 'completed'], default: 'joined' },
+        requestedAt: { type: Date },
+        status: { type: String, enum: ['joined', 'pending', 'in_progress', 'completed', 'rejected'], default: 'joined' },
       },
     ],
   },

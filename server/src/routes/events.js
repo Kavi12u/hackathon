@@ -1,8 +1,39 @@
 const router = require('express').Router();
+const multer = require('multer');
+const path = require('path');
+const crypto = require('crypto');
+const mongoose = require('mongoose');
 const Event = require('../models/Event');
 const ProgressEntry = require('../models/ProgressEntry');
 const Notification = require('../models/Notification');
 const { auth, optionalAuth, requireApprovedOrg, requireRole } = require('../middleware/auth');
+
+const MAX_IMAGES = 4;
+
+function normalizeId(val) {
+  if (val && typeof val === 'object') {
+    return String(val._id || val.id);
+  }
+  return String(val);
+}
+
+const uploadStorage = multer.diskStorage({
+  destination: path.join(__dirname, '../uploads'),
+  filename: (req, file, cb) => {
+    cb(null, `${Date.now()}-${crypto.randomBytes(6).toString('hex')}${path.extname(file.originalname).toLowerCase()}`);
+  },
+});
+
+const eventUpload = multer({
+  storage: uploadStorage,
+  limits: { fileSize: 5 * 1024 * 1024 },
+  fileFilter: (req, file, cb) => {
+    if (!/\.(jpg|jpeg|png|webp)$/i.test(path.extname(file.originalname))) {
+      return cb(new Error('Only jpg/png/webp allowed'));
+    }
+    cb(null, true);
+  },
+});
 
 async function notify(userId, type, message, link) {
   await Notification.create({ userId, type, message, link });
@@ -28,8 +59,9 @@ function decorate(event, userId, geo) {
     ...e,
     id: String(e._id),
     createdBy: creator ? creator.id || String(creator._id) : String(e.createdBy),
-    organizer: creator ? { name: creator.name } : undefined,
+    organizer: creator ? { name: creator.name, avatarUrl: creator.avatarUrl || creator.orgInfo?.avatarUrl } : undefined,
     orgName: creator?.orgInfo?.orgName || creator?.name || 'Eco Link',
+    orgAvatar: creator?.orgInfo?.avatarUrl || creator?.avatarUrl || undefined,
     address: e.location?.address,
     lat: e.location?.lat,
     lng: e.location?.lng,
@@ -41,6 +73,7 @@ function decorate(event, userId, geo) {
     });
     out.isJoined = !!mine;
     out.userParticipationStatus = mine ? mine.status : null;
+    out.userParticipationRequestedAt = mine && mine.requestedAt ? mine.requestedAt.toISOString() : null;
   }
   if (geo && out.lat && out.lng) {
     out.distance = haversineKm(geo.lat, geo.lng, out.lat, out.lng);
@@ -55,7 +88,7 @@ router.get('/', optionalAuth, async (req, res, next) => {
     if (status && status !== 'all') q.status = status;
     let events = await Event.find(q)
       .sort({ targetDate: 1 })
-      .populate('createdBy', 'name orgInfo');
+      .populate('createdBy', 'name avatarUrl orgInfo');
     if (lat && lng && radius) {
       events = events.filter(
         (e) =>
@@ -72,7 +105,7 @@ router.get('/', optionalAuth, async (req, res, next) => {
 
 router.get('/:id', optionalAuth, async (req, res, next) => {
   try {
-    const event = await Event.findById(req.params.id).populate('createdBy', 'name orgInfo');
+    const event = await Event.findById(req.params.id).populate('createdBy', 'name avatarUrl orgInfo');
     if (!event) return res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Event not found' } });
     res.json({ event: decorate(event, req.user?._id) });
   } catch (err) {
@@ -96,6 +129,7 @@ router.post('/', auth, requireApprovedOrg, async (req, res, next) => {
       tags,
       metricType,
       coverImage: req.body.coverImage,
+      gallery: req.body.gallery || [],
       createdBy: req.user._id,
     });
     res.status(201).json({ event: decorate(event, req.user._id) });
@@ -109,14 +143,38 @@ function ownsOrAdmin(user, event) {
   return user.role === 'admin' || String(cid) === String(user._id);
 }
 
-router.patch('/:id', auth, requireApprovedOrg, async (req, res, next) => {
+router.patch('/:id', auth, requireApprovedOrg, eventUpload.array('files', MAX_IMAGES), async (req, res, next) => {
   try {
     const event = await Event.findById(req.params.id);
     if (!event) return res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Event not found' } });
     if (!ownsOrAdmin(req.user, event)) return res.status(403).json({ error: { code: 'FORBIDDEN', message: 'Not your event' } });
-    const allowed = ['title', 'description', 'targetDate', 'quota', 'status', 'tags', 'metricType', 'coverImage'];
+
+    // Merge retained existing images with newly uploaded files, capped at MAX_IMAGES
+    let retainedImages = [];
+    try {
+      retainedImages = JSON.parse(req.body.existingImages || '[]');
+      if (!Array.isArray(retainedImages)) retainedImages = [];
+    } catch {
+      retainedImages = [];
+    }
+    const uploadedUrls = (req.files || []).map((f) => `/uploads/${f.filename}`);
+    const mergedGallery = [...retainedImages, ...uploadedUrls].slice(0, MAX_IMAGES);
+
+    const allowed = ['title', 'description', 'status', 'metricType', 'coverImage'];
     for (const k of allowed) if (req.body[k] !== undefined) event[k] = req.body[k];
-    if (req.body.location) event.location = req.body.location;
+    if (req.body.targetDate !== undefined && req.body.targetDate !== '') event.targetDate = new Date(req.body.targetDate);
+    if (req.body.quota !== undefined) event.quota = Number(req.body.quota);
+    if (req.body.location) event.location = JSON.parse(req.body.location);
+    event.gallery = mergedGallery;
+    // Prefer first merged image as cover; keep existing cover when gallery is empty
+    if (mergedGallery.length > 0) {
+      event.coverImage = mergedGallery[0];
+    } else if (req.body.coverImage !== undefined && req.body.coverImage !== "") {
+      event.coverImage = req.body.coverImage;
+    }
+    if (req.body.tags !== undefined) {
+      event.tags = String(req.body.tags).split(",").map((t) => t.trim()).filter(Boolean);
+    }
     await event.save();
     if (req.body.status === 'cancelled') {
       for (const p of event.participants) await notify(p.user, 'event_cancelled', `Event "${event.title}" was cancelled`, `/events/${event.id}`);
@@ -141,6 +199,9 @@ router.delete('/:id', auth, requireRole('organization', 'admin'), async (req, re
 
 router.post('/:id/join', auth, async (req, res, next) => {
   try {
+    if (req.user.role === 'organization') {
+      return res.status(403).json({ error: { code: 'FORBIDDEN', message: 'Organizers cannot join events as volunteers.' } });
+    }
     const event = await Event.findById(req.params.id);
     if (!event) return res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Event not found' } });
     if (String(event.createdBy) === String(req.user._id)) {
@@ -155,12 +216,13 @@ router.post('/:id/join', auth, async (req, res, next) => {
     if (approvedCount >= event.quota) {
       return res.status(400).json({ error: { code: 'FULL', message: 'Volunteer quota reached' } });
     }
-    event.participants.push({ user: req.user._id, status: 'pending' });
+    event.participants.push({ user: req.user._id, status: 'pending', requestedAt: new Date() });
     await event.save();
     await notify(event.createdBy, 'volunteer_request', `${req.user.name} requested to join "${event.title}"`, `/events/${event.id}`);
     res.json({
       participantCount: approvedCount,
       userParticipationStatus: 'pending',
+      userParticipationRequestedAt: new Date().toISOString(),
       event: decorate(event, req.user._id),
     });
   } catch (err) {
@@ -188,6 +250,54 @@ router.delete('/:id/leave', auth, async (req, res, next) => {
   }
 });
 
+// Cancel a pending join request (volunteer only) with 5-minute cooldown
+router.delete('/:id/join-request', auth, async (req, res, next) => {
+  try {
+    if (req.user.role === 'organization') {
+      return res.status(403).json({ error: { code: 'FORBIDDEN', message: 'Organizers cannot cancel join requests.' } });
+    }
+    const COOLDOWN_MS = 5 * 60 * 1000; // 5 minutes
+    const event = await Event.findById(req.params.id);
+    if (!event) return res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Event not found' } });
+    const participant = event.participants.find((p) => String(p.user) === String(req.user._id));
+    if (!participant) {
+      return res.status(400).json({ error: { code: 'NOT_JOINED', message: 'You have not requested to join this event.' } });
+    }
+    if (participant.status !== 'pending') {
+      return res.status(400).json({ error: { code: 'NOT_PENDING', message: 'Only pending requests can be cancelled.' } });
+    }
+    const requestedAt = participant.requestedAt ? new Date(participant.requestedAt).getTime() : Date.now();
+    const elapsed = Date.now() - requestedAt;
+    if (elapsed < COOLDOWN_MS) {
+      const remainingMs = COOLDOWN_MS - elapsed;
+      const remainingSec = Math.ceil(remainingMs / 1000);
+      const mm = String(Math.floor(remainingSec / 60)).padStart(2, '0');
+      const ss = String(remainingSec % 60).padStart(2, '0');
+      return res.status(400).json({
+        error: {
+          code: 'COOLDOWN',
+          message: `Please wait ${mm}:${ss} before cancelling.`,
+          remainingMs,
+          remainingSec,
+        },
+      });
+    }
+    event.participants = event.participants.filter((p) => String(p.user) !== String(req.user._id));
+    await event.save();
+    await notify(event.createdBy, 'volunteer_request_cancelled', `${req.user.name} cancelled their join request for "${event.title}"`, `/events/${event.id}`);
+    const approvedCount = event.participants.filter((p) => p.status === 'joined').length;
+    res.json({
+      ok: true,
+      participantCount: approvedCount,
+      userParticipationStatus: null,
+      userParticipationRequestedAt: null,
+      event: decorate(event, req.user._id),
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
 // Get participants for organizer management
 router.get('/:id/participants', auth, async (req, res, next) => {
   try {
@@ -205,16 +315,20 @@ router.get('/:id/participants', auth, async (req, res, next) => {
 // Approve a participant
 router.patch('/:eventId/participants/:userId/approve', auth, async (req, res, next) => {
   try {
+    const targetId = normalizeId(req.params.userId);
+    if (!mongoose.Types.ObjectId.isValid(targetId)) {
+      return res.status(400).json({ error: { code: 'INVALID_ID', message: 'Invalid user id' } });
+    }
     const event = await Event.findById(req.params.eventId);
     if (!event) return res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Event not found' } });
     if (String(event.createdBy) !== String(req.user._id) && req.user.role !== 'admin') {
       return res.status(403).json({ error: { code: 'FORBIDDEN', message: 'Only organizer can approve' } });
     }
-    const participant = event.participants.find((p) => String(p.user) === String(req.params.userId));
+    const participant = event.participants.id(targetId) || event.participants.find((p) => String(p.user && p.user._id || p.user) === String(targetId));
     if (!participant) return res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Participant not found' } });
     participant.status = 'joined';
     await event.save();
-    await notify(req.params.userId, 'request_approved', `Your request to join "${event.title}" was approved`, `/events/${event.id}`);
+    await notify(targetId, 'request_approved', `Your request to join "${event.title}" was approved`, `/events/${event.id}`);
     const approvedCount = event.participants.filter((p) => p.status === 'joined').length;
     res.json({ ok: true, participantCount: approvedCount });
   } catch (err) {
@@ -225,14 +339,20 @@ router.patch('/:eventId/participants/:userId/approve', auth, async (req, res, ne
 // Reject a participant
 router.patch('/:eventId/participants/:userId/reject', auth, async (req, res, next) => {
   try {
+    const targetId = normalizeId(req.params.userId);
+    if (!mongoose.Types.ObjectId.isValid(targetId)) {
+      return res.status(400).json({ error: { code: 'INVALID_ID', message: 'Invalid user id' } });
+    }
     const event = await Event.findById(req.params.eventId);
     if (!event) return res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Event not found' } });
     if (String(event.createdBy) !== String(req.user._id) && req.user.role !== 'admin') {
       return res.status(403).json({ error: { code: 'FORBIDDEN', message: 'Only organizer can reject' } });
     }
-    event.participants = event.participants.filter((p) => String(p.user) !== String(req.params.userId));
+    const participant = event.participants.id(targetId) || event.participants.find((p) => String(p.user && p.user._id || p.user) === String(targetId));
+    if (!participant) return res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Participant not found' } });
+    participant.status = 'rejected';
     await event.save();
-    await notify(req.params.userId, 'request_rejected', `Your request to join "${event.title}" was not approved`, `/events/${event.id}`);
+    await notify(targetId, 'request_rejected', `Your request to join "${event.title}" was not approved`, `/events/${event.id}`);
     const approvedCount = event.participants.filter((p) => p.status === 'joined').length;
     res.json({ ok: true, participantCount: approvedCount });
   } catch (err) {

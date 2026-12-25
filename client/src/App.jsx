@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { AuthProvider } from './context/AuthContext'
 import Layout from './components/Layout'
 import PageLoader from './components/PageLoader'
+import { ThemeProvider } from './context/ThemeContext'
 
 const Home = React.lazy(() => import('./pages/Home'))
 const MapView = React.lazy(() => import('./pages/MapView'))
@@ -22,9 +23,10 @@ const EcoAssistant = React.lazy(() => import('./pages/EcoAssistant'))
 export default function App() {
   return (
     <AuthProvider>
-      <BrowserRouter>
-        <Layout>
-          <Suspense fallback={<PageLoader />}>
+      <ThemeProvider>
+        <BrowserRouter>
+          <Layout>
+            <Suspense fallback={<PageLoader />}>
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/map" element={<MapView />} />
@@ -45,6 +47,7 @@ export default function App() {
           </Suspense>
         </Layout>
       </BrowserRouter>
+      </ThemeProvider>
     </AuthProvider>
   )
 }
